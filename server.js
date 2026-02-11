@@ -11,6 +11,11 @@ const PORT = process.env.PORT || 3000;
 app.use(cors()); // Allows Flutter to talk to this backend
 app.use(express.json());
 
+// Root route for Vercel health check
+app.get('/', (req, res) => {
+  res.send('QR Code Backend is running!');
+});
+
 // MongoDB Connection
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('✅ Connected to MongoDB Atlas'))
